@@ -3,6 +3,8 @@ const {Server}=require('socket.io');
 const app=express(),srv=http.createServer(app),io=new Server(srv);
 app.use(express.static(path.join(__dirname,'public')));
 const DIR=path.join(__dirname,'data');
+fs.mkdirSync(DIR,{recursive:true});
+if(!fs.readdirSync(DIR).some(f=>/\.(txt|csv|tsv)$/i.test(f)))fs.writeFileSync(path.join(DIR,'tu-vung-mau.txt'),['chậm rãi = slowly','may mắn = fortunately','ở nước ngoài = abroad','ngay lập tức = immediately','thường xuyên = frequently','gần đây = recently','hoàn toàn = completely','cuối cùng = eventually','cẩn thận = carefully','chính xác = exactly','đặc biệt = especially','hiếm khi = rarely'].join('\n'));
 // Đọc mọi file .txt/.csv/.tsv trong thư mục data/. Mỗi dòng: "tiếng Việt = English"
 function load(){const out={};for(const f of fs.readdirSync(DIR)){
   if(!/\.(txt|csv|tsv)$/i.test(f))continue;const w=[];
